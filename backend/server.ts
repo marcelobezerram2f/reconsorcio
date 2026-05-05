@@ -94,6 +94,6 @@ app.get('*', (_, res) => {
   res.sendFile(path.join(__dirname, '../dist/index.html'));
 });
 
-app.listen(3001, () => {
+app.listen(3000, () => {
     console.log('API rodando em http://localhost:3001');
 });
