@@ -107,7 +107,7 @@ export default function Simulador() {
         valor_estimado: `R$ ${(valorEstimado ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
       });
       
-      await fetch('http://localhost:3001/api/enviar-email', {
+      await fetch('/api/enviar-email', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

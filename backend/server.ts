@@ -1,21 +1,33 @@
 import express from 'express';
 import cors from 'cors';
+import path from 'path';
+
 import nodemailer from 'nodemailer';
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
+app.use(express.static(path.join(__dirname, '../dist')));
+
+
 app.post('/api/enviar-email', async (req, res) => {
     const { nome, telefone, tipo, valorPago, valorEstimado } = req.body;
 
     const transporter = nodemailer.createTransport({
-        host: 'sandbox.smtp.mailtrap.io',
+      host: process.env.SMTP_HOST,
+      port: Number(process.env.SMTP_PORT),
+      auth: {
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS,
+      },
+  
+      /*  host: 'sandbox.smtp.mailtrap.io',
         port: 2525,
         auth: {
             user: '10c244c65f84e7',
             pass: '76bb5dee914785',
-        },
+        },*/
     });
 
     await transporter.sendMail({
@@ -76,6 +88,10 @@ app.post('/api/enviar-email', async (req, res) => {
     });
 
     res.json({ ok: true });
+});
+
+app.get('*', (_, res) => {
+  res.sendFile(path.join(__dirname, '../dist/index.html'));
 });
 
 app.listen(3001, () => {
