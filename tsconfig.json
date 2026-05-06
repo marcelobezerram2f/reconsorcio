@@ -1,16 +1,11 @@
 {
-  "files": [],
-  "references": [
-    {
-      "path": "./tsconfig.app.json"
-    },
-    {
-      "path": "./tsconfig.node.json"
-    }
-  ],
   "compilerOptions": {
-    "outDir": "dist",
+    "target": "ES2019",
     "module": "commonjs",
-    "target": "es2019"
-  }
+    "outDir": "dist/backend",
+    "rootDir": "backend",
+    "esModuleInterop": true,
+    "strict": false
+  },
+  "include": ["backend/**/*"]
 }
